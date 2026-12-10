@@ -17,6 +17,11 @@ export default {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        pipeline: {
+          basic: "hsl(var(--pipeline-basic))",
+          optimized: "hsl(var(--pipeline-optimized))",
+          production: "hsl(var(--pipeline-production))",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         primary: {

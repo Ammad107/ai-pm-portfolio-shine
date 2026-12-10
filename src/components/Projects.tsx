@@ -1,5 +1,7 @@
-import { ExternalLink, Plus, Minus } from "lucide-react";
+import { ArrowRight, ExternalLink, Plus, Minus } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 type Project = {
   title: string;
@@ -13,6 +15,9 @@ type Project = {
   loomUrl?: string;
   badge?: { num: string; label: string };
   featured?: boolean;
+  caseStudyUrl?: string;
+  repositoryUrl?: string;
+  metrics?: { value: string; label: string }[];
 };
 
 const projects: Project[] = [
@@ -32,6 +37,22 @@ const projects: Project[] = [
       "Delivered an end-to-end product workflow including voice transcription, versioned revisions, rollback, PDF/Markdown exports, and Jira/Linear integration payloads, bridging discovery → requirements → engineering execution.",
     ],
     liveUrl: "https://aiprdstudio.lovable.app/",
+  },
+  {
+    title: "Production RAG Evaluation",
+    tag: "LLM Evaluation & AI Governance",
+    status: "Evaluated",
+    summary:
+      "An enterprise Retrieval-Augmented Generation evaluation framework that benchmarks three RAG architectures across retrieval quality, generation accuracy, enterprise security and operational performance using automated release gates.",
+    tags: ["Python", "LangChain", "ChromaDB", "Hugging Face", "GPT-OSS-20B", "Groq", "Streamlit", "Pytest", "GitHub Actions"],
+    caseStudyUrl: "/projects/enterprise-rag-evaluation",
+    repositoryUrl: "https://github.com/Ammad107/enterprise-rag-evaluation",
+    metrics: [
+      { value: "150", label: "test executions" },
+      { value: "96%", label: "V3 pass rate" },
+      { value: "100%", label: "V3 context recall" },
+      { value: "0", label: "V3 security failures*" },
+    ],
   },
   {
     title: "Personal AI Data Analyst",
@@ -230,6 +251,23 @@ const Projects = () => {
                 {project.summary}
               </p>
 
+              {project.metrics && (
+                <div
+                  aria-label="Project benchmark highlights"
+                  className="grid grid-cols-2 gap-x-4 gap-y-3 border-y border-border py-4 mb-5"
+                >
+                  {project.metrics.map((metric) => (
+                    <div key={metric.label}>
+                      <p className="text-xl font-medium leading-none text-foreground">{metric.value}</p>
+                      <p className="mt-1.5 text-[0.7rem] leading-snug text-muted-foreground">{metric.label}</p>
+                    </div>
+                  ))}
+                  <p className="col-span-2 text-[0.65rem] leading-snug text-muted-foreground">
+                    *Across the evaluated benchmark; the full V3 release gate still had one unmet requirement.
+                  </p>
+                </div>
+              )}
+
               {project.bullets && (
                 <ul className="mb-5 space-y-2.5">
                   {project.bullets.map((b, i) => (
@@ -253,6 +291,21 @@ const Projects = () => {
                   </span>
                 ))}
               </div>
+
+              {project.caseStudyUrl && project.repositoryUrl && (
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+                  <Button asChild size="sm" className="h-9 rounded-[5px] px-3 text-xs">
+                    <Link to={project.caseStudyUrl}>
+                      View Case Study <ArrowRight size={14} />
+                    </Link>
+                  </Button>
+                  <Button asChild size="sm" variant="outline" className="h-9 rounded-[5px] px-3 text-xs">
+                    <a href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+                      GitHub Repository <ExternalLink size={13} />
+                    </a>
+                  </Button>
+                </div>
+              )}
 
               {project.liveUrl && (
                 <a

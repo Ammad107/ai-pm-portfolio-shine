@@ -34,6 +34,10 @@
     --input: 43 12% 89%;
     --ring: 28 38% 54%;
 
+    --pipeline-basic: 205 26% 43%;
+    --pipeline-optimized: 151 29% 42%;
+    --pipeline-production: 28 38% 54%;
+
     --radius: 0.5rem;
 
     --sidebar-background: 60 20% 98%;
@@ -74,6 +78,10 @@
     --border: 40 5% 18%;
     --input: 40 5% 18%;
     --ring: 28 42% 60%;
+
+    --pipeline-basic: 200 38% 67%;
+    --pipeline-optimized: 148 34% 64%;
+    --pipeline-production: 28 50% 67%;
 
     --sidebar-background: 40 6% 8%;
     --sidebar-foreground: 48 14% 94%;

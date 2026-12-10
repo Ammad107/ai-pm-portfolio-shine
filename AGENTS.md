@@ -1,0 +1,2 @@
+- Keep long-form project case studies in dedicated route-level page components, separate from the homepage project grid, so technical narratives can grow without bloating the portfolio landing page.
+- Render architecture and benchmark visuals from auditable local data using native React markup, so diagrams remain readable and metrics traceable without extra image or chart dependencies.
