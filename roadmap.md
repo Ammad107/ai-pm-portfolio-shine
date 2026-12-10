@@ -1,0 +1,3 @@
+- [ ] Add the Production RAG Evaluation card with the requested metrics and links.
+- [ ] Build the detailed case study page with sourced architecture, comparisons, evaluation layers, and release-gate caveat.
+- [ ] Verify card navigation, responsive rendering, and benchmark claims in the preview.
